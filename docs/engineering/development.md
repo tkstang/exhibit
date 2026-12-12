@@ -93,7 +93,8 @@ are excluded from release build output.
 
 - `tools/packaging/`: skill generation/parity and npm archive verification.
 - `tools/verification/`: build, source-contract, and documentation checks.
-- `tools/release/`: release metadata, changelog extraction, preparation, publishing, and tests.
+- `tools/release/`: metadata, changelog extraction, archive preparation, npm publishing,
+  GitHub Release creation and recovery, and tests.
 - `tools/git-hooks/`: hook entrypoints and the dependency-free installer.
 - `tools/preview/`: the local example server consuming the built application.
 
