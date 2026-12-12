@@ -17,7 +17,8 @@ Scripts under `tools/` build, verify, package, and release Exhibit. They extend 
   runtime and may be stale or missing before `pnpm build`. Mark the import with a short
   "Tooling exception" comment, as `verification/contracts.ts` does.
 - Layout by concern: `verification/` (build, contracts, docs, runtime, terraform), `packaging/`
-  (skill bundles, npm archive), `release/` (metadata, changelog, prepare, publish, archive),
+  (skill bundles, npm archive), `release/` (metadata, changelog, archive preparation, npm
+  publishing, GitHub Release creation and recovery),
   `git-hooks/`, `preview/`. Add new scripts to the matching area.
 - JavaScript exceptions: `git-hooks/install.mjs` stays dependency-free because it runs in
   `prepare` before `node_modules` exists; `preview/server.mjs` runs after `pnpm build`.

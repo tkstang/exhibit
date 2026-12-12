@@ -48,14 +48,23 @@ if (args[1] === process.env.FAIL) {
     .split('\n')
     .filter(Boolean)
     .map((line) => JSON.parse(line));
+  assert.doesNotMatch(JSON.stringify(calls), /fake-token/);
   return { ...result, calls, root };
 }
 
 test('a missing release creates only against the verified tag with notes and both assets', async (t) => {
   const { status, stderr, calls, root } = await run(t, absent);
   assert.equal(status, 0, stderr);
-  assert.deepEqual(calls[0]?.slice(0, 2), ['api', 'graphql']);
-  assert.ok(calls[0]?.includes(`tag=${tag}`));
+  assert.deepEqual(calls[0]?.slice(0, 8), [
+    'api',
+    'graphql',
+    '-F',
+    'owner={owner}',
+    '-F',
+    'name={repo}',
+    '-f',
+    `tag=${tag}`,
+  ]);
   assert.deepEqual(calls.slice(1), [
     [
       'release',
@@ -114,7 +123,7 @@ test('failed edits stop before upload and failed uploads and creates fail the st
       command,
     );
     assert.equal(status, 1);
-    assert.match(stderr, new RegExp(`gh release ${command} failed`));
+    assert.ok(stderr.includes(`gh release ${command} failed (exit 1)`));
     assert.equal(calls.at(-1)?.[1], command);
   }
 });

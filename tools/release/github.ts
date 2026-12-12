@@ -10,7 +10,8 @@ function gh(...args: string[]) {
   if (result.error && 'code' in result.error && result.error.code === 'ENOENT')
     throw new Error('Install the GitHub CLI (gh).');
   if (result.error || result.signal || result.status !== 0) {
-    throw new Error(`gh ${command} failed. Check release state before retrying.`);
+    const reason = result.signal ?? (result.error ? 'process error' : `exit ${result.status}`);
+    throw new Error(`gh ${command} failed (${reason}). Check release state before retrying.`);
   }
   return result.stdout;
 }
