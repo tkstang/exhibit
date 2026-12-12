@@ -38,6 +38,17 @@ Scripts under `tools/` build, verify, package, and release Exhibit. They extend 
 - Run them with `pnpm test:skills` and `pnpm test:release` (both run inside `pnpm check`). Add
   a paired test file only for non-trivial logic, and give it a script.
 
+## GitHub Actions
+
+Keep triggers, permissions and step eligibility in YAML. Put decisions in checked TypeScript
+under the owning tool directory. See the vault guide [[Writing GitHub Actions with TypeScript]]
+or the [Foundations convention](https://github.com/tkstang/foundations/blob/main/conventions/git-ci-release.md#external-typescript-workflow-logic).
+
+Run `pnpm typecheck`, `pnpm test:release` and `pnpm lint:workflows` for release workflow changes.
+The tests substitute a local `gh`. Only the release workflow should run `tools/release/github.ts`
+with a write token, after `publish.ts` verifies the same directory. Neither script can depend
+on installed packages in the publish job.
+
 ## Adding a check
 
 1. Create `tools/<area>/<name>.ts` following the rules above.

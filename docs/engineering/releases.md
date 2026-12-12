@@ -169,8 +169,10 @@ No long-lived npm token is needed in GitHub.
    environment approval.
 4. The workflow validates and publishes the same prepared archive using
    `node tools/release/publish.ts <outputdirectory>`. Only after npm succeeds or
-   the existing version's integrity is verified does it create the GitHub Release,
-   use the extracted notes, and attach the `.tgz` and `SHA256SUMS`. `release.json`
+   the existing version's integrity is verified does `tools/release/github.ts` look
+   up the release by tag. An explicit absence allows creation with `--verify-tag`.
+   An existing release gets updated notes and replacement assets. Both paths use
+   the extracted notes and attach the validated `.tgz` and `SHA256SUMS`. `release.json`
    and `release-notes.md` remain preparation outputs, not release attachments.
 
 ## Retry or investigate a failure
@@ -196,7 +198,11 @@ Authentication failures, network failures, and conflicting version integrity
 stop the release. Resolve the reported cause and retain the prepared outputs;
 do not interpret an uncertain registry response as an absent version. If npm
 succeeded but the GitHub Release failed, recover using the matching archive and
-existing tag. If a bootstrap archive differs from the CI rebuild, leave the failure
+existing tag. A failed or ambiguous GitHub lookup stops before any release write.
+If the notes update succeeds but asset upload fails, inspect the attached files
+before rerunning the job with the retained artifact.
+
+If a bootstrap archive differs from the CI rebuild, leave the failure
 in place; a maintainer must compare the original retained archive with npm and
 complete the GitHub Release from those verified bytes. Do not change the registry
 integrity check or move the tag to force a retry through.

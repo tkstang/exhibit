@@ -19,9 +19,10 @@ details. Package verification also checks every standalone/plugin bundle byte
 against its source-derived output and relocates each packed skill independently.
 These checks do not establish installation or discovery in a live agent host.
 
-Seventeen Node release tests cover gzip header normalization, metadata/tag checks,
+`pnpm test:release` covers gzip header normalization, metadata/tag checks,
 changelog extraction, archive and notes integrity, registry error handling, and
-real temporary Git histories.
+real temporary Git histories. A fake `gh` executable checks GitHub Release creation,
+recovery and failure handling without writing to GitHub.
 Local release dry runs also install the actual archive with npm outside the source
 checkout and verify both executable aliases. New versions receive a non-publishing
 npm dry run; existing-version recovery checks registry integrity instead.
