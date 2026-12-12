@@ -8,10 +8,10 @@ function gh(...args: string[]) {
   const result = spawnSync('gh', args, { encoding: 'utf8' });
   const command = args.slice(0, 2).join(' ');
   if (result.error && 'code' in result.error && result.error.code === 'ENOENT')
-    throw new Error('Install the GitHub CLI (gh).');
+    assert.fail('Install the GitHub CLI (gh).');
   if (result.error || result.signal || result.status !== 0) {
     const reason = result.signal ?? (result.error ? 'process error' : `exit ${result.status}`);
-    throw new Error(`gh ${command} failed (${reason}). Check release state before retrying.`);
+    assert.fail(`gh ${command} failed (${reason}). Check release state before retrying.`);
   }
   return result.stdout;
 }
@@ -42,7 +42,7 @@ function releaseExists(tag: string) {
   } catch {
     // Never echo the GitHub response or a parser error containing its contents.
   }
-  throw new Error('Invalid GitHub release lookup response.');
+  assert.fail('Invalid GitHub release lookup response.');
 }
 
 async function main() {
