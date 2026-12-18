@@ -131,7 +131,7 @@ retained in the local review archive. Use the following map for re-review:
 | Findings                | Treatment and evidence                                                                                                                    |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | I1                      | Prefix-scoped HEAD absence handling; adapter, publish-race, signed SDK HTTP tests; live S3 pending                                        |
-| I2, M9                  | Fragment navigation and meta-only CSP regressions across desktop/mobile, public/protected, Markdown/HTML                                  |
+| I2, M9                  | Fragment navigation and meta-only CSP regressions across desktop/mobile, unencrypted/protected, Markdown/HTML                             |
 | I3, m1, m15             | Verified action commit pins, Dependabot, no persisted checkout credentials, job timeouts and runtime pins; actionlint                     |
 | M1, m11                 | Title/body scanning and bounded coverage across secret-rule families; unit regressions                                                    |
 | M2, M3, m7, m8, m9      | JSON error intent, retained warnings, duplicate/invalid options, safe output failures; CLI and spawned-process tests                      |

@@ -19,12 +19,12 @@ browser code. This uses a private deep-import surface, so a future upgrade must 
 intentional. It avoids CLI subprocess arguments and disk plaintext. It is not a
 claim that upstream or Exhibit has been independently audited.
 
-## Public and protected share a viewer
+## Unencrypted and protected share a viewer
 
 Preserve arbitrary standalone HTML without letting it directly execute in the
-parent UI. An opaque-origin iframe creates the isolation boundary. Public HTML is
-base64-encoded only for safe transport inside a script-data field, never called
-protected. Protected gate metadata is generic.
+parent UI. An opaque-origin iframe creates the isolation boundary. Unencrypted
+HTML is base64-encoded only for safe transport inside a script-data field, never
+called protected. Protected gate metadata is generic.
 
 ## Choose Marked plus a sanitizer
 
@@ -55,11 +55,11 @@ Forgetting requires an exact body digest and explicit acknowledgement of passwor
 loss. There is no automatic age-based cleanup. File and supported directory syncs
 improve persistence without claiming qualified power-loss durability.
 
-## Generated passwords, deliberate public exceptions
+## Generated passwords, deliberate plaintext exceptions
 
 Generated passwords are high-entropy random values; custom passwords receive a
 minimum length check, not a false strength guarantee. Protected content with secret
-matches warns by default as requested. Public content with matches blocks unless
+matches warns by default as requested. Unencrypted content with matches blocks unless
 explicitly acknowledged, and strict mode is available for both.
 
 ## Doctor is honest about mutation

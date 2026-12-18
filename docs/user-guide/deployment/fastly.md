@@ -38,12 +38,6 @@ are managed by the AWS Terraform example.
 exhibit init --bucket my-artifact-bucket --region us-east-1 \
   --prefix exhibit/ --public-base-url https://share.example.com
 exhibit doctor --json
-```
-
-`doctor --probe` writes and deletes a temporary object. Run it only after that
-operation is authorized:
-
-```bash
 exhibit doctor --probe --json
 ```
 

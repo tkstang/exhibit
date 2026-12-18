@@ -42,7 +42,7 @@ tests. This project has not received an independent security audit.
 
 ## Browser isolation and network policy
 
-Both public and protected documents render in an iframe with an opaque origin.
+Both unencrypted and protected documents render in an iframe with an opaque origin.
 The sandbox permits inline script execution, downloads, and user-activated outbound
 links, but not same-origin access, forms, or top-level navigation. Source scripts
 cannot read the parent gate's DOM or localStorage through same-origin access.
@@ -211,8 +211,8 @@ HTML/JavaScript delivered before the password is entered. That attacker could
 replace the gate with credential-exfiltrating code. TLS, least-privilege publishing,
 secure origins, dependency integrity, and deployment review still matter.
 
-S3 server-side encryption is separate from document encryption. It does not make
-an otherwise public plaintext artifact password-protected. `noindex` and opaque
+S3 server-side encryption is separate from document encryption. It does not add
+an Exhibit password to an unencrypted artifact. `noindex` and opaque
 URLs are discovery controls, not authorization.
 
 ## Before sensitive use
