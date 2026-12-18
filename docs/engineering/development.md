@@ -47,7 +47,7 @@ unchanged.
 CI uses `pnpm install --frozen-lockfile` unconditionally. StatiCrypt 3.5.4 and AWS
 SDK 3.1135.0 resolved without changing their pins. The minimum-release-age exceptions
 are exact versions only: the explicit SDK pin and the `@open-agent-toolkit/cli`,
-`control-plane`, and `docs-transforms` 0.3.33 packages behind the pinned docs-check
+`control-plane`, and `docs-transforms` 0.3.68 packages behind the pinned docs-check
 devDependency. esbuild is the only allowed dependency build script. Strict
 release-age handling prevents automatic future exceptions.
 
