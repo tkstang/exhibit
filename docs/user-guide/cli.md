@@ -204,14 +204,14 @@ exit 1 for an unsupported conditional operation or 2 for an uncertain PUT.
 | `E_INPUT_SIZE`                     | Input exceeds the applicable size limit                                                            |
 | `E_INPUT_ENCODING`                 | Supply valid UTF-8 text                                                                            |
 | `E_INPUT_TYPE`                     | Supply supported Markdown or HTML; no directory/ZIP support                                        |
-| `E_SECRET_DETECTED`                | Review source; public publication is blocked by default                                            |
+| `E_SECRET_DETECTED`                | Review source; plaintext blocks by default, protected warns unless `--strict-secrets`              |
 | `E_CONFLICT`                       | Refresh the current artifact before deciding to overwrite/retry                                    |
 | `E_NOT_MANAGED`                    | Refusing an unrelated object; choose another slug/prefix                                           |
 | `E_NOT_FOUND`                      | Remote artifact or selected local receipt absent; `rm --missing-ok` applies only to remote removal |
 | `E_CREDENTIALS`, `E_BUCKET_ACCESS` | Repair provider credentials or least-privilege policy                                              |
 | `E_STORAGE`                        | Check backend/network/conditional support; a failed write may have succeeded                       |
 | `E_STATE`                          | Fix private local receipt permissions/storage before retrying                                      |
-| `E_ENCRYPTION`, `E_DEPENDENCY`     | Check the pinned installation; never fall back to public                                           |
+| `E_ENCRYPTION`, `E_DEPENDENCY`     | Check the pinned installation; never fall back to unencrypted publication                          |
 | `E_DOCTOR`                         | Inspect `error.details.checks` and any `cleanup_key`                                               |
 | `E_NETWORK`                        | Doctor probe response failure; CLI returns `E_DOCTOR` with a failed `public-read` check            |
 | `E_UNEXPECTED`                     | Unexpected failure or undeliverable output; inspect receipts and remote state before retrying      |

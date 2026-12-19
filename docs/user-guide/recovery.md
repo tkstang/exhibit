@@ -105,7 +105,7 @@ damaged receipts from a trusted backup. Keep originals and passwords; do not del
 receipts or loosen their permissions to bypass the check. Retry after repair.
 
 - `W_STATE_SAVE`: keep the prepared receipt after a successful upload whose final
-  receipt update failed. For public artifacts, local history may not have saved.
+  receipt update failed. For unencrypted artifacts, local history may not have saved.
 - `W_STATE_READ`: check state location, ownership, permissions, and disk health;
   missing password output does not mean no password exists.
 - `W_STATE_REMOVE`: remote removal succeeded but the matching local receipt remains.

@@ -17,15 +17,15 @@ structured envelopes without printing. `commands/output.ts` alone formats human
 results and sends diagnostics to stderr.
 
 The publish use case reads one bounded UTF-8 file, derives presentation, runs the
-secret scan, checks remote identity, produces a public/protected viewer, prepares
-local password recovery state, and issues a conditional write. The artifact storage
-interface is a testable seam, not a plugin registry. `storage/aws.ts` is the only
+secret scan, checks remote identity, produces an unencrypted or protected viewer,
+prepares local password recovery state, and issues a conditional write. The artifact
+storage interface is a testable seam, not a plugin registry. `storage/aws.ts` is the only
 provider-SDK binding.
 
 `render/markdown.ts` uses Marked and sanitize-html. `render/html.ts` preserves
 standalone document semantics. `render/viewer.ts` embeds the supplied document into
 an opaque-origin frame, either after upstream decryption or after base64 decoding
-of explicitly public bytes. Assets remain plain HTML/CSS/JS, with no React build
+of explicitly unencrypted bytes. Assets remain plain HTML/CSS/JS, with no React build
 or app server required.
 
 `security/staticrypt.ts` isolates the pinned upstream deep imports. This avoids
