@@ -9,7 +9,9 @@ description: Reproduce local checks and distinguish tested behavior from deploym
 
 The installed-toolchain baseline was checked on macOS arm64 with Node 24.18.0
 and pnpm 11.8.0 on 2026-09-18. Local checks passed for strict types, lint/contracts,
-formatting, build, 185 Vitest tests in 25 files, and 74 real HTTP Chromium tests.
+formatting, build, the Vitest suite, and the real HTTP Chromium suite. The current
+suite contains 191 Vitest tests in 25 files and 86 Chromium test cases across the
+desktop and mobile projects.
 Package verification checks the packed resources, both binary entrypoints, and
 an encrypted viewer rendered from the extracted package.
 
