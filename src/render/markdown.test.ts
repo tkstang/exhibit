@@ -44,7 +44,17 @@ describe('GFM presentation', () => {
     const nested = (levels: number) => `${'- '.repeat(levels)}text\n\nLast paragraph`;
     const kept = renderMarkdown(nested(400), 'Plan', config).html;
     assert.ok(kept.includes('<p>Last paragraph</p>'));
-    assert.equal(kept.includes('exhibit-end'), false);
+    assert.equal(kept.includes('class="end-'), false);
     assert.throws(() => renderMarkdown(nested(501), 'Plan', config), { code: 'E_INPUT' });
+  });
+  it('shows text inside raw inline tags without losing any of the document', () => {
+    const r = renderMarkdown(
+      'Use <code>i<n</code> here\n\nx <code></p/><span class=a / ><!--\n\nLast paragraph',
+      'Plan',
+      config,
+    );
+    assert.ok(r.html.includes('Use &lt;code&gt;i&lt;n&lt;/code&gt; here'));
+    assert.equal(r.html.includes('<span class="a"'), false);
+    assert.ok(r.html.includes('<p>Last paragraph</p>'));
   });
 });
