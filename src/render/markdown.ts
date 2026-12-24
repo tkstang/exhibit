@@ -22,9 +22,11 @@ export function renderMarkdown(source: string, title: string, config: Config): R
         });
         return escapeHtml(text);
       },
-      // Marked passes text inside a raw <code>, <pre>, <kbd> or <script> through unescaped.
+      // Marked skips escaping inline text inside, or after an unclosed, raw <code>, <pre>,
+      // <kbd> or <script>. Clear its flag so the default renderer escapes it as usual.
       text(token) {
-        return 'escaped' in token && token.escaped ? escapeHtml(token.text) : false;
+        if ('escaped' in token) token.escaped = false;
+        return false;
       },
       image({ text }) {
         warnings.push({

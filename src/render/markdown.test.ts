@@ -57,4 +57,14 @@ describe('GFM presentation', () => {
     assert.equal(r.html.includes('<span class="a"'), false);
     assert.ok(r.html.includes('<p>Last paragraph</p>'));
   });
+  it('keeps character references readable inside and after raw inline tags', () => {
+    const r = renderMarkdown(
+      '<kbd>a &amp; b</kbd>\n\nUse <code> for code.\n\nTom &amp; Jerry, 1 &lt; 2',
+      'Plan',
+      config,
+    );
+    assert.ok(r.html.includes('a &amp; b'));
+    assert.ok(r.html.includes('<p>Tom &amp; Jerry, 1 &lt; 2</p>'));
+    assert.equal(r.html.includes('&amp;amp;'), false);
+  });
 });
