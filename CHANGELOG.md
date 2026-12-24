@@ -3,6 +3,27 @@
 These are reviewed release notes. A section here does not mean that version has
 been published; check npm and GitHub Releases for publication status.
 
+## [0.2.1]
+
+### Fixed
+
+- Keep all text inside raw inline HTML tags in Markdown. Text containing `<` inside a
+  raw `<code>`, `<pre>`, `<kbd>` or `<script>` tag could disappear from the published
+  page, and in rare cases so could everything after it. The tags and their text are now
+  shown as written.
+- Refuse Markdown nested so deeply that part of the page would be dropped, about 500
+  list levels, with an `E_INPUT` error. Exhibit could publish an incomplete page before.
+
+### Security
+
+- Require `sanitize-html` 2.19.0 or later and `zod` 4.6.7 or later. They address
+  sanitizer bypasses in `sanitize-html` and excessive memory use in `zod`.
+
+### Migration
+
+- Published pages do not change by themselves. If a page used raw inline tags around text
+  containing `<`, check it and publish it again.
+
 ## [0.2.0]
 
 ### Added
