@@ -1,6 +1,9 @@
+import { randomUUID } from 'node:crypto';
+
 import { Marked } from 'marked';
 import sanitizeHtml from 'sanitize-html';
 
+import { ExhibitError } from '#core/errors';
 import type { Config, RenderedArtifact, Warning } from '#core/types';
 import { escapeHtml, isSafeLink } from './escape.js';
 
@@ -18,6 +21,12 @@ export function renderMarkdown(source: string, title: string, config: Config): R
             'Raw HTML in Markdown is shown as text. Use an HTML artifact for executable content.',
         });
         return escapeHtml(text);
+      },
+      // Marked skips escaping inline text inside, or after an unclosed, raw <code>, <pre>,
+      // <kbd> or <script>. Clear its flag so the default renderer escapes it as usual.
+      text(token) {
+        if ('escaped' in token) token.escaped = false;
+        return false;
       },
       image({ text }) {
         warnings.push({
@@ -43,7 +52,10 @@ export function renderMarkdown(source: string, title: string, config: Config): R
     },
   });
   const rendered = parser.parse(source, { async: false });
-  const body = sanitizeHtml(rendered, {
+  // sanitize-html silently drops the rest of very deeply nested input, so check that
+  // the end of the document survived. The marker is random so no document can contain it.
+  const endMarker = `<span class="end-${randomUUID()}"></span>`;
+  const sanitized = sanitizeHtml(rendered + endMarker, {
     allowedTags: [
       'h1',
       'h2',
@@ -120,6 +132,12 @@ export function renderMarkdown(source: string, title: string, config: Config): R
       }),
     },
   });
+  if (!sanitized.endsWith(endMarker))
+    throw new ExhibitError(
+      'E_INPUT',
+      'The Markdown is nested too deeply to publish without losing content. Flatten its lists or quotes.',
+    );
+  const body = sanitized.slice(0, -endMarker.length);
   const accent = /^#[\da-f]{6}$/i.test(config.brand.accent) ? config.brand.accent : '#0f766e';
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

@@ -40,4 +40,31 @@ describe('GFM presentation', () => {
     assert.ok(r.html.includes('id="same"'));
     assert.ok(r.html.includes('id="same-1"'));
   });
+  it('refuses nesting the sanitizer would cut short', () => {
+    const nested = (levels: number) => `${'- '.repeat(levels)}text\n\nLast paragraph`;
+    const kept = renderMarkdown(nested(400), 'Plan', config).html;
+    assert.ok(kept.includes('<p>Last paragraph</p>'));
+    assert.equal(kept.includes('class="end-'), false);
+    assert.throws(() => renderMarkdown(nested(501), 'Plan', config), { code: 'E_INPUT' });
+  });
+  it('shows text inside raw inline tags without losing any of the document', () => {
+    const r = renderMarkdown(
+      'Use <code>i<n</code> here\n\nx <code></p/><span class=a / ><!--\n\nLast paragraph',
+      'Plan',
+      config,
+    );
+    assert.ok(r.html.includes('Use &lt;code&gt;i&lt;n&lt;/code&gt; here'));
+    assert.equal(r.html.includes('<span class="a"'), false);
+    assert.ok(r.html.includes('<p>Last paragraph</p>'));
+  });
+  it('keeps character references readable inside and after raw inline tags', () => {
+    const r = renderMarkdown(
+      '<kbd>a &amp; b</kbd>\n\nUse <code> for code.\n\nTom &amp; Jerry, 1 &lt; 2',
+      'Plan',
+      config,
+    );
+    assert.ok(r.html.includes('a &amp; b'));
+    assert.ok(r.html.includes('<p>Tom &amp; Jerry, 1 &lt; 2</p>'));
+    assert.equal(r.html.includes('&amp;amp;'), false);
+  });
 });

@@ -200,7 +200,7 @@ exit 1 for an unsupported conditional operation or 2 for an uncertain PUT.
 | `E_USAGE`, `E_SLUG`, `E_PASSWORD`  | Correct inputs; do not weaken protection silently                                                  |
 | `E_CONFIG_NOT_FOUND`, `E_CONFIG`   | Initialize/fix local config                                                                        |
 | `E_CONFIG_EXISTS`                  | Choose a new file or explicitly authorize `init --force`                                           |
-| `E_INPUT`                          | Check that input is a readable regular non-symlink file                                            |
+| `E_INPUT`                          | Use a readable regular file, not a symlink; flatten very deep Markdown nesting                     |
 | `E_INPUT_SIZE`                     | Input exceeds the applicable size limit                                                            |
 | `E_INPUT_ENCODING`                 | Supply valid UTF-8 text                                                                            |
 | `E_INPUT_TYPE`                     | Supply supported Markdown or HTML; no directory/ZIP support                                        |

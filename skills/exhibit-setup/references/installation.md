@@ -6,7 +6,7 @@ description: 'Verify the CLI, install an approved package with npm or pnpm, or b
 # Install and verify Exhibit
 
 Use Node 24 to run Exhibit. Install the public npm package with npm or pnpm; building
-from source uses the repository's pinned pnpm 11.8.0 toolchain.
+from source uses the repository's pinned pnpm 11.29.1 toolchain.
 `exhibit` and `xbt` are aliases for the same CLI. A request to share a document does not authorize
 installation, PATH changes, infrastructure changes, or a cloud write/delete probe.
 
