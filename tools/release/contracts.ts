@@ -133,6 +133,25 @@ export async function registryVersion(release: Pick<ReleaseMetadata, 'name' | 'v
   };
 }
 
+// npm can accept a version more than a minute before lookups show it. Only that absence is
+// retried; a lookup that throws (different bytes or any other registry error) fails at once.
+// No lookup starts after the limit, which must fit the publish job's timeout-minutes.
+export async function waitUntilPublished(
+  lookup: () => Promise<ReturnType<typeof registryDecision>>,
+  wait: (milliseconds: number) => Promise<unknown>,
+  now: () => number,
+) {
+  const interval = 10_000;
+  const deadline = now() + 5 * 60_000;
+  while ((await lookup()) === 'publish') {
+    assert.ok(
+      now() + interval <= deadline,
+      'Published version is not visible yet; retry after verifying registry state.',
+    );
+    await wait(interval);
+  }
+}
+
 export function validatePublishContext(
   release: { commit: unknown; tag: string },
   {

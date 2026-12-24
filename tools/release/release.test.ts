@@ -14,6 +14,7 @@ import {
   validateMetadata,
   validatePublishContext,
   validateRelease,
+  waitUntilPublished,
 } from './contracts.ts';
 import { releaseNotes, validateGit } from './prepare.ts';
 
@@ -238,6 +239,59 @@ test('only a registry 404 allows a new publish; exact existing bytes allow recov
   for (const status of [401, 403, 429, 500, 503])
     assert.throws(() => registryDecision(status, null, release), /lookup failed/);
   assert.throws(() => registryDecision(200, {}, release));
+});
+
+test('a new publish waits out npm absence, within a limit, but not registry failures', async () => {
+  const { release } = fixtureRelease();
+  const document = {
+    name: release.name,
+    version: release.version,
+    dist: { integrity: release.integrity },
+  };
+  // Statuses past the end of the list are 404; the clock advances only by lookups and waits.
+  const run = async (statuses: number[], { found = document, lookupMs = 0 } = {}) => {
+    let clock = 0;
+    let lookups = 0;
+    let lastLookup = 0;
+    let error = '';
+    try {
+      await waitUntilPublished(
+        async () => {
+          lastLookup = clock;
+          clock += lookupMs;
+          return registryDecision(statuses[lookups++] ?? 404, found, release);
+        },
+        async (milliseconds) => (clock += milliseconds),
+        () => clock,
+      );
+    } catch (failure) {
+      error = String(failure);
+    }
+    return { lookups, lastLookup, error };
+  };
+
+  // npm showed 0.2.1 about 75 seconds after publishing.
+  const late = [...Array<number>(8).fill(404), 200];
+  assert.deepEqual(await run(late), { lookups: 9, lastLookup: 80_000, error: '' });
+
+  const absent = await run([]);
+  assert.equal(absent.lastLookup, 300_000);
+  assert.match(absent.error, /not visible yet/);
+
+  // Slow lookups count toward the limit, so they cannot outlast the publish job.
+  const slow = await run([], { lookupMs: 25_000 });
+  assert.equal(slow.lastLookup, 280_000);
+  assert.match(slow.error, /not visible yet/);
+
+  const failed = await run([404, 503, 200]);
+  assert.equal(failed.lookups, 2);
+  assert.match(failed.error, /lookup failed/);
+
+  const different = await run([404, 200, 200], {
+    found: { ...document, dist: { integrity: 'other' } },
+  });
+  assert.equal(different.lookups, 2);
+  assert.match(different.error, /different bytes/);
 });
 
 test('trusted publishing requires a sufficiently new npm runtime', () => {
