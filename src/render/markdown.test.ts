@@ -40,4 +40,11 @@ describe('GFM presentation', () => {
     assert.ok(r.html.includes('id="same"'));
     assert.ok(r.html.includes('id="same-1"'));
   });
+  it('refuses nesting the sanitizer would cut short', () => {
+    const nested = (levels: number) => `${'- '.repeat(levels)}text\n\nLast paragraph`;
+    const kept = renderMarkdown(nested(400), 'Plan', config).html;
+    assert.ok(kept.includes('<p>Last paragraph</p>'));
+    assert.equal(kept.includes('exhibit-end'), false);
+    assert.throws(() => renderMarkdown(nested(501), 'Plan', config), { code: 'E_INPUT' });
+  });
 });

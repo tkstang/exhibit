@@ -100,7 +100,7 @@
     "@open-agent-toolkit/cli": "0.3.68",
     "@playwright/test": "^1.55.0",
     "@types/node": "^24.19.5",
-    "@types/sanitize-html": "^2.16.0",
+    "@types/sanitize-html": "^2.16.2",
     "oxfmt": "0.82.0",
     "oxlint": "^1.70.0",
     "tsx": "^4.23.15",

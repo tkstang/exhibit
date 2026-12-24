@@ -1,8 +1,13 @@
 import { Marked } from 'marked';
 import sanitizeHtml from 'sanitize-html';
 
+import { ExhibitError } from '#core/errors';
 import type { Config, RenderedArtifact, Warning } from '#core/types';
 import { escapeHtml, isSafeLink } from './escape.js';
+
+// sanitize-html silently drops the rest of very deeply nested input. Raw HTML is
+// escaped before it gets there, so a document cannot produce this marker itself.
+const END_MARKER = '<span class="exhibit-end"></span>';
 
 /** GFM parser + sanitizer. Raw HTML is displayed as text, never executed. */
 export function renderMarkdown(source: string, title: string, config: Config): RenderedArtifact {
@@ -43,7 +48,7 @@ export function renderMarkdown(source: string, title: string, config: Config): R
     },
   });
   const rendered = parser.parse(source, { async: false });
-  const body = sanitizeHtml(rendered, {
+  const sanitized = sanitizeHtml(rendered + END_MARKER, {
     allowedTags: [
       'h1',
       'h2',
@@ -120,6 +125,12 @@ export function renderMarkdown(source: string, title: string, config: Config): R
       }),
     },
   });
+  if (!sanitized.endsWith(END_MARKER))
+    throw new ExhibitError(
+      'E_INPUT',
+      'The Markdown is nested too deeply to publish without losing content. Flatten its lists or quotes.',
+    );
+  const body = sanitized.slice(0, -END_MARKER.length);
   const accent = /^#[\da-f]{6}$/i.test(config.brand.accent) ? config.brand.accent : '#0f766e';
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
