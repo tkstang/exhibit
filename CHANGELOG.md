@@ -16,8 +16,8 @@ been published; check npm and GitHub Releases for publication status.
 
 ### Security
 
-- Require `sanitize-html` 2.19.0 or later and `zod` 4.6.7 or later, which fix ways past
-  the Markdown cleaner and excessive memory use.
+- Require `sanitize-html` 2.19.0 or later and `zod` 4.6.7 or later. They address
+  sanitizer bypasses in `sanitize-html` and excessive memory use in `zod`.
 
 ### Migration
 
