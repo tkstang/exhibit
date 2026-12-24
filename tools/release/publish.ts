@@ -59,14 +59,13 @@ if ((await lookup()) === 'publish') {
     },
   );
   assert.equal(published.status, 0, 'npm publish failed; inspect registry state before retrying.');
-  // Every 10 seconds for about 5 minutes, which must fit the publish job's timeout-minutes.
   await waitUntilPublished(
     lookup,
-    () => {
+    (milliseconds) => {
       process.stdout.write('Waiting for npm to show the published version.\n');
-      return setTimeout(10_000);
+      return setTimeout(milliseconds);
     },
-    30,
+    () => performance.now(),
   );
 } else {
   process.stdout.write('Exact archive is already on npm; continuing release recovery.\n');
