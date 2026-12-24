@@ -7,8 +7,8 @@ description: 'Run local checks, use worktrees and hooks, and prepare an intentio
 
 ## Toolchain
 
-Node 24, pnpm 11.8.0, TypeScript 7, Oxc, Vitest 4, and Playwright. `.nvmrc` pins
-Node 24.18.0; `tools/verification/runtime.ts` requires Node 24 for `pnpm check`.
+Node 24, pnpm 11.29.1, TypeScript 7, Oxc, Vitest 4, and Playwright. `.nvmrc` pins
+Node 24.24.0; `tools/verification/runtime.ts` requires Node 24 for `pnpm check`.
 Runtime modules
 are ESM. The SDK and crypto pins are deliberate; see `package.json` and the adapter
 contract test before upgrading them.
@@ -33,7 +33,7 @@ package-manager versions; the unambiguous source command is
 
 ## Installed toolchain
 
-The committed lockfile was resolved with Node 24.18.0 and pnpm 11.8.0 on the Mini.
+The committed lockfile was resolved with Node 24.24.0 and pnpm 11.29.1.
 CI and Release Dry Run validate ready pull requests on opening,
 reopening, code updates and `ready_for_review`. Draft pull requests skip their
 jobs before runner allocation. CI still validates pushes to `main`, and Release

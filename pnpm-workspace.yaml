@@ -8,5 +8,3 @@ minimumReleaseAgeExclude:
   - '@open-agent-toolkit/cli@0.3.68'
   - '@open-agent-toolkit/control-plane@0.3.68'
   - '@open-agent-toolkit/docs-transforms@0.3.68'
-onlyBuiltDependencies:
-  - esbuild

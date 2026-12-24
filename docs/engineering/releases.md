@@ -5,7 +5,7 @@ description: Prepare one reviewed archive, bootstrap trusted publishing, and rel
 
 # npm releases
 
-Exhibit releases one package, `@tkstang/exhibit`, using Node 24 and pnpm 11.8.0.
+Exhibit releases one package, `@tkstang/exhibit`, using Node 24 and pnpm 11.29.1.
 The release workflows and local checks are defined in this repository. That does
 not establish that npm trust is configured or publication has passed. The first-release
 preparation sets `private: false`; this permits publication but does not authorize
@@ -92,7 +92,7 @@ or authorize them.
    The publishing job requires its exact value to be `true`. Keep `private: true`
    while reviewing and landing the release tooling.
 2. Verify `.github/workflows/release.yml` is on `main`, uses GitHub-hosted runners
-   and `id-token: write`, and uses Node 24, pnpm 11.8.0, and npm 11.5.1 or newer.
+   and `id-token: write`, and uses Node 24, pnpm 11.29.1, and npm 11.5.1 or newer.
    Configure the GitHub environment named `npm` manually before automation.
    Add required reviewer approval if the account plan and repository visibility
    support it. If the required environment is unavailable, leave publishing
