@@ -168,9 +168,13 @@ No long-lived npm token is needed in GitHub.
    than the exact stable version/tag/commit contract. Complete any configured
    environment approval.
 4. The workflow validates and publishes the same prepared archive using
-   `node tools/release/publish.ts <outputdirectory>`. Only after npm succeeds or
-   the existing version's integrity is verified does `tools/release/github.ts` look
-   up the release by tag. An explicit absence allows creation with `--verify-tag`.
+   `node tools/release/publish.ts <outputdirectory>`. npm can take more than a minute
+   to show a new version, so after publishing the script repeats the registry lookup
+   about every 10 seconds for up to 5 minutes. It retries only while npm reports the
+   version absent; different bytes or any other registry error fails at once.
+   Only after the new version is visible with matching integrity, or an existing
+   version's integrity is verified, does `tools/release/github.ts` look up the
+   release by tag. An explicit absence allows creation with `--verify-tag`.
    An existing release gets updated notes and replacement assets. Both paths use
    the extracted notes and attach the validated `.tgz` and `SHA256SUMS`. `release.json`
    and `release-notes.md` remain preparation outputs, not release attachments.
@@ -193,6 +197,10 @@ Preserve the same archive across retries. If npm already has the version, the
 publisher verifies registry integrity against that archive and proceeds only on
 a match. It must not replace the archive with a different rebuild, overwrite a
 published version, or attach mismatched bytes to GitHub Release.
+
+If the publisher stops with `Published version is not visible yet`, npm accepted the
+archive but still did not show it after the wait. Confirm the version appears on npm,
+then re-run the failed job.
 
 Authentication failures, network failures, and conflicting version integrity
 stop the release. Resolve the reported cause and retain the prepared outputs;

@@ -133,6 +133,22 @@ export async function registryVersion(release: Pick<ReleaseMetadata, 'name' | 'v
   };
 }
 
+// npm can accept a version more than a minute before lookups show it. Only that absence is
+// retried; a lookup that throws (different bytes or any other registry error) fails at once.
+export async function waitUntilPublished(
+  lookup: () => Promise<ReturnType<typeof registryDecision>>,
+  wait: () => Promise<unknown>,
+  retries: number,
+) {
+  for (let retry = 0; (await lookup()) === 'publish'; retry += 1) {
+    assert.ok(
+      retry < retries,
+      'Published version is not visible yet; retry after verifying registry state.',
+    );
+    await wait();
+  }
+}
+
 export function validatePublishContext(
   release: { commit: unknown; tag: string },
   {

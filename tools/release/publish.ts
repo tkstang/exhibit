@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { setTimeout } from 'node:timers/promises';
 import {
   registry,
   registryDecision,
@@ -10,6 +11,7 @@ import {
   validatePublishContext,
   validateMetadata,
   validateRelease,
+  waitUntilPublished,
 } from './contracts.ts';
 
 assert.equal(process.argv.length, 3, 'Provide the validated release directory.');
@@ -57,10 +59,14 @@ if ((await lookup()) === 'publish') {
     },
   );
   assert.equal(published.status, 0, 'npm publish failed; inspect registry state before retrying.');
-  assert.equal(
-    await lookup(),
-    'already-published',
-    'Published version is not visible yet; retry after verifying registry state.',
+  // Every 10 seconds for about 5 minutes, which must fit the publish job's timeout-minutes.
+  await waitUntilPublished(
+    lookup,
+    () => {
+      process.stdout.write('Waiting for npm to show the published version.\n');
+      return setTimeout(10_000);
+    },
+    30,
   );
 } else {
   process.stdout.write('Exact archive is already on npm; continuing release recovery.\n');

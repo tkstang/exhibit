@@ -14,6 +14,7 @@ import {
   validateMetadata,
   validatePublishContext,
   validateRelease,
+  waitUntilPublished,
 } from './contracts.ts';
 import { releaseNotes, validateGit } from './prepare.ts';
 
@@ -238,6 +239,44 @@ test('only a registry 404 allows a new publish; exact existing bytes allow recov
   for (const status of [401, 403, 429, 500, 503])
     assert.throws(() => registryDecision(status, null, release), /lookup failed/);
   assert.throws(() => registryDecision(200, {}, release));
+});
+
+test('a new publish waits out npm absence, within a limit, but not registry failures', async () => {
+  const { release } = fixtureRelease();
+  const document = {
+    name: release.name,
+    version: release.version,
+    dist: { integrity: release.integrity },
+  };
+  const run = async (statuses: number[], retries: number, found: unknown = document) => {
+    let lookups = 0;
+    let waits = 0;
+    let error = '';
+    try {
+      await waitUntilPublished(
+        async () => registryDecision(statuses[lookups++] ?? 404, found, release),
+        async () => (waits += 1),
+        retries,
+      );
+    } catch (failure) {
+      error = String(failure);
+    }
+    return { waits, error };
+  };
+
+  assert.deepEqual(await run([404, 404, 200], 2), { waits: 2, error: '' });
+
+  const absent = await run([], 2);
+  assert.equal(absent.waits, 2);
+  assert.match(absent.error, /not visible yet/);
+
+  const failed = await run([404, 503, 200], 5);
+  assert.equal(failed.waits, 1);
+  assert.match(failed.error, /lookup failed/);
+
+  const different = await run([404, 200, 200], 5, { ...document, dist: { integrity: 'other' } });
+  assert.equal(different.waits, 1);
+  assert.match(different.error, /different bytes/);
 });
 
 test('trusted publishing requires a sufficiently new npm runtime', () => {
